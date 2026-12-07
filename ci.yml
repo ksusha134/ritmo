@@ -1,0 +1,25 @@
+name: Проверка Ritmo
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node-version: [20, 22]
+    steps:
+      - name: Получить исходный код
+        uses: actions/checkout@v4
+      - name: Установить Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node-version }}
+      - name: Установить зависимости
+        run: npm install --no-audit --no-fund
+      - name: Запустить тесты
+        run: npm test
+      - name: Собрать production-версию
+        run: npm run build
